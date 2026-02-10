@@ -43,7 +43,10 @@ export function SplitText({ text, className = "", delay = 0 }: SplitTextProps) {
       animate="visible"
     >
       {words.map((word, index) => (
-        <span key={index} className="overflow-hidden mr-[0.3em]">
+        // PERBAIKAN DISINI:
+        // 1. Tambah 'inline-block' agar overflow behave benar
+        // 2. Tambah 'pb-2' (padding bottom) memberi ruang untuk ekor huruf 'g'/'y'
+        <span key={index} className="overflow-hidden inline-block mr-[0.3em] pb-2.5 -mb-2">
           <motion.span className="inline-block" variants={child}>
             {word}
           </motion.span>

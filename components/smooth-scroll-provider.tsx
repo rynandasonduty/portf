@@ -1,7 +1,6 @@
 "use client"
 
-import React from "react"
-import { useEffect, useRef } from "react"
+import React, { useEffect, useRef } from "react"
 import Lenis from "lenis"
 
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
@@ -9,11 +8,15 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
 
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.0,
-      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      touchMultiplier: 1.5,
+      duration: 0.6, // UBAH KE 0.6 (Lebih cepat/enteng dari 1.0)
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      orientation: 'vertical',
+      gestureOrientation: 'vertical',
       smoothWheel: true,
+      wheelMultiplier: 1.2, // Sedikit lebih sensitif terhadap roda mouse
+      touchMultiplier: 2, // Lebih responsif di trackpad
     })
+    
     lenisRef.current = lenis
 
     function raf(time: number) {
@@ -21,12 +24,6 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
       requestAnimationFrame(raf)
     }
     requestAnimationFrame(raf)
-
-    // Stop lenis from interfering with horizontal scroll containers
-    const containers = document.querySelectorAll("[data-lenis-prevent]")
-    containers.forEach((el) => {
-      el.addEventListener("wheel", (e) => e.stopPropagation(), { passive: true })
-    })
 
     return () => {
       lenis.destroy()

@@ -69,7 +69,7 @@ export function Navbar() {
           transition={{ type: "spring", stiffness: 300, damping: 30 }}
           className="fixed top-4 left-0 right-0 z-[100] flex justify-center"
         >
-          <nav className="flex items-center gap-1 rounded-full border border-[rgba(255,255,255,0.08)] bg-[#0A0A0A]/80 px-2 py-2 backdrop-blur-xl">
+          <nav className="flex items-center gap-1 rounded-full border border-[rgba(255,255,255,0.08)] bg-[#0A0A0A]/80 px-2 py-2 backdrop-blur-md">
             <a
               href="#hero"
               className="mr-2 px-3 py-1.5 font-serif text-sm tracking-tight text-foreground transition-colors hover:text-gold"

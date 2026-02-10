@@ -2,12 +2,11 @@
 
 import { motion } from "framer-motion"
 
+// Kurangi jumlah orb jika perlu (misal dari 5 jadi 3)
 const orbs = [
-  { size: 350, x: "8%", y: "15%", delay: 0, color: "rgba(212,175,55,0.025)" },
+  { size: 400, x: "10%", y: "20%", delay: 0, color: "rgba(212,175,55,0.03)" }, // Opacity sedikit dinaikkan kompensasi blur
   { size: 300, x: "85%", y: "35%", delay: 3, color: "rgba(212,175,55,0.02)" },
-  { size: 200, x: "45%", y: "65%", delay: 6, color: "rgba(212,175,55,0.02)" },
-  { size: 280, x: "20%", y: "85%", delay: 9, color: "rgba(212,175,55,0.015)" },
-  { size: 220, x: "75%", y: "75%", delay: 12, color: "rgba(212,175,55,0.02)" },
+  { size: 250, x: "50%", y: "70%", delay: 6, color: "rgba(212,175,55,0.02)" },
 ]
 
 export function BackgroundOrbs() {
@@ -26,19 +25,20 @@ export function BackgroundOrbs() {
             left: orb.x,
             top: orb.y,
             background: `radial-gradient(circle, ${orb.color} 0%, transparent 70%)`,
-            filter: "blur(80px)",
+            filter: "blur(60px)", // Kurangi dari 80px ke 60px
             transform: "translate(-50%, -50%)",
+            willChange: "transform", // OPTIMASI PENTING: Pindahkan ke GPU layer
           }}
           animate={{
-            x: [0, 40, -30, 10, 0],
-            y: [0, -50, 30, -20, 0],
-            scale: [1, 1.15, 0.9, 1.05, 1],
+            x: [0, 30, -20, 10, 0], // Kurangi jarak gerakan agar repaint area lebih kecil
+            y: [0, -30, 20, -10, 0],
+            scale: [1, 1.1, 0.95, 1.05, 1],
           }}
           transition={{
-            duration: 25,
+            duration: 20, // Perlambat durasi agar kalkulasi per frame lebih sedikit
             delay: orb.delay,
             repeat: Number.POSITIVE_INFINITY,
-            ease: "easeInOut",
+            ease: "linear", // Ease linear lebih ringan kalkulasinya dibanding easeInOut
           }}
         />
       ))}

@@ -22,7 +22,7 @@ const playfair = Playfair_Display({
 })
 
 export const metadata: Metadata = {
-  title: 'Portfolio | Creative Developer & Thought Leader',
+  title: 'Andiar Rinanda Agastya | Innovative Developer & Thought Leader',
   description:
     'A high-performance personal branding site built with cinematic minimalism. Code meets art.',
 }
